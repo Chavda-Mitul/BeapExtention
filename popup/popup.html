@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beap - YouTube Audio Filter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="logo">
+        <span class="logo-icon">🔇</span>
+        <h1>Beap</h1>
+      </div>
+      <div class="status-badge" id="statusBadge">
+        <span class="status-dot"></span>
+        <span id="statusText">Checking...</span>
+      </div>
+    </header>
+
+    <!-- Main Controls -->
+    <div class="controls-section">
+      <!-- Enable/Disable Toggle -->
+      <div class="toggle-container">
+        <label class="toggle-label">Extension Enabled</label>
+        <label class="toggle-switch">
+          <input type="checkbox" id="enableToggle" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Video Status -->
+    <div class="status-section" id="videoStatus">
+      <div class="status-row">
+        <span class="status-label">Video Detected:</span>
+        <span class="status-value" id="videoDetected">No</span>
+      </div>
+      <div class="status-row" id="videoInfo" style="display: none;">
+        <span class="status-label">Current Time:</span>
+        <span class="status-value" id="currentTime">0:00</span>
+      </div>
+      <div class="status-row" id="volumeInfo" style="display: none;">
+        <span class="status-label">Volume:</span>
+        <span class="status-value" id="volumeLevel">100%</span>
+      </div>
+    </div>
+
+    <!-- Audio Monitor (Phase 2) -->
+    <div class="audio-section" id="audioSection" style="display: none;">
+      <h2 class="section-title">Audio Monitor</h2>
+      
+      <!-- Audio Energy Bar -->
+      <div class="energy-container">
+        <span class="energy-label">Audio Energy</span>
+        <div class="energy-bar-bg">
+          <div class="energy-bar-fill" id="energyBar"></div>
+        </div>
+        <span class="energy-value" id="energyValue">0%</span>
+      </div>
+
+      <!-- Audio Status -->
+      <div class="audio-status-row">
+        <span class="status-label">Audio Capture:</span>
+        <span class="status-value" id="audioCaptureStatus">Inactive</span>
+      </div>
+      
+      <!-- Audio Stats -->
+      <div class="audio-stats">
+        <div class="stat-row">
+          <span class="stat-label">Speech:</span>
+          <span class="stat-value" id="speechCount">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Silence:</span>
+          <span class="stat-value" id="silenceCount">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Speech Ratio:</span>
+          <span class="stat-value" id="speechRatio">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Manual Controls -->
+    <div class="manual-controls">
+      <h2>Manual Controls</h2>
+      <div class="button-group">
+        <button class="control-btn mute-btn" id="muteBtn" title="Mute the video">
+          <span class="btn-icon">🔇</span>
+          <span class="btn-text">Mute</span>
+        </button>
+        <button class="control-btn unmute-btn" id="unmuteBtn" title="Unmute the video" disabled>
+          <span class="btn-icon">🔊</span>
+          <span class="btn-text">Unmute</span>
+        </button>
+        <button class="control-btn skip-btn" id="skipBtn" title="Skip forward 10 seconds">
+          <span class="btn-icon">⏭️</span>
+          <span class="btn-text">Skip +10s</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="popup-footer">
+      <p class="version">v1.0.0</p>
+      <p class="info">Phase 1 + 2</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

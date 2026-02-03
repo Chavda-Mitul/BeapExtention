@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Beap - YouTube Audio Filter",
+  "version": "1.0.0",
+  "description": "Filters vulgar spoken audio in YouTube videos in near real-time",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/watch*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html"
+   
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/watch*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
+

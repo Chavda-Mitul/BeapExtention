@@ -1,0 +1,404 @@
+/**
+ * Beap Extension - Popup Styles
+ * Phase 1 + Phase 2: UI Styling
+ * 
+ * Clean, modern styling for the extension popup
+ * Includes audio monitoring visualization
+ */
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+  background-color: #fff;
+  min-width: 280px;
+  max-width: 320px;
+}
+
+/* Popup Container */
+.popup-container {
+  padding: 16px;
+}
+
+/* Header */
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icon {
+  font-size: 24px;
+}
+
+.logo h1 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a73e8;
+}
+
+.popup-header h1 {
+  margin: 0;
+}
+
+/* Status Badge */
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-badge.enabled {
+  background-color: #e6f4ea;
+  color: #1e8e3e;
+}
+
+.status-badge.disabled {
+  background-color: #fce8e6;
+  color: #d93025;
+}
+
+.status-badge.checking {
+  background-color: #e8f0fe;
+  color: #1a73e8;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* Controls Section */
+.controls-section {
+  margin-bottom: 16px;
+}
+
+.toggle-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.toggle-label {
+  font-weight: 500;
+  color: #333;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 24px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.3s;
+  border-radius: 24px;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background-color: #1a73e8;
+}
+
+.toggle-switch input:checked + .toggle-slider:before {
+  transform: translateX(24px);
+}
+
+.toggle-switch input:disabled + .toggle-slider {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Status Section */
+.status-section {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.status-label {
+  color: #666;
+  font-size: 13px;
+}
+
+.status-value {
+  font-weight: 500;
+  color: #333;
+}
+
+.status-value.detected {
+  color: #1e8e3e;
+}
+
+.status-value.not-detected {
+  color: #666;
+}
+
+/* Audio Section (Phase 2) */
+.audio-section {
+  background-color: #e8f0fe;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 1px solid #d2e3fc;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #1a73e8;
+}
+
+/* Energy Bar */
+.energy-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.energy-label {
+  font-size: 12px;
+  color: #666;
+  min-width: 80px;
+}
+
+.energy-bar-bg {
+  flex: 1;
+  height: 16px;
+  background-color: #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.energy-bar-fill {
+  height: 100%;
+  width: 0%;
+  background-color: #4CAF50;
+  border-radius: 8px;
+  transition: width 0.1s ease, background-color 0.2s ease;
+}
+
+.energy-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  min-width: 40px;
+  text-align: right;
+}
+
+/* Audio Status Row */
+.audio-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  margin-bottom: 12px;
+}
+
+/* Audio Stats */
+.audio-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #d2e3fc;
+}
+
+.stat-row {
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 10px;
+  color: #666;
+  margin-bottom: 2px;
+}
+
+.stat-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a73e8;
+}
+
+/* Manual Controls */
+.manual-controls {
+  margin-bottom: 16px;
+}
+
+.manual-controls h2 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.button-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.control-btn {
+  flex: 1;
+  min-width: 80px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.control-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.control-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.control-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  font-size: 20px;
+}
+
+.btn-text {
+  color: #333;
+}
+
+/* Mute Button */
+.mute-btn {
+  background-color: #fce8e6;
+  color: #d93025;
+}
+
+.mute-btn:hover:not(:disabled) {
+  background-color: #fce8e6;
+}
+
+/* Unmute Button */
+.unmute-btn {
+  background-color: #e6f4ea;
+  color: #1e8e3e;
+}
+
+.unmute-btn:hover:not(:disabled) {
+  background-color: #e6f4ea;
+}
+
+/* Skip Button */
+.skip-btn {
+  background-color: #e8f0fe;
+  color: #1a73e8;
+}
+
+.skip-btn:hover:not(:disabled) {
+  background-color: #e8f0fe;
+}
+
+/* Footer */
+.popup-footer {
+  text-align: center;
+  padding-top: 12px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.popup-footer p {
+  font-size: 11px;
+  color: #999;
+  margin: 2px 0;
+}
+
+.version {
+  font-weight: 500;
+}
+
+.info {
+  font-style: italic;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 300px) {
+  .button-group {
+    flex-direction: column;
+  }
+  
+  .control-btn {
+    width: 100%;
+  }
+  
+  .audio-stats {
+    grid-template-columns: 1fr;
+  }
+}
